@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Impresiones Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <link rel="stylesheet" href="style/impresiones.css" />
+    <link rel="stylesheet" href="style/principal.css" />
+    <!-- Estilos de bootstrap -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link active">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Apartado de impresiones</h2>
+
+              <p class="text-muted mb-0">
+                Panel para gestionar las impresiones de documentos
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <input
+                type="text"
+                class="form-control search-box"
+                placeholder="Buscar en las impresiones..."
+              />
+
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+          <div class="row g-3 mb-3">
+            <div class="col-md-12">
+              <select class="form-select" id="filtro-estado">
+                <option value="todos">Todos</option>
+                <option value="pendientes">Pendientes</option>
+                <option value="pagadas">Pagadas</option>
+              </select>
+            </div>
+          </div>
+          <!-- Tarjetas de resumen -->
+          <div class="row g-3 mb-4" id="resumen-impresiones">
+            <div class="col-md-3">
+              <div class="card resumen-card">
+                <div class="card-body">
+                  <i class="bi bi-printer fs-3 text-primary"></i>
+                  <h3 id="impresiones-hoy">24</h3>
+                  <p>Impresiones hoy</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card resumen-card">
+                <div class="card-body">
+                  <i class="bi bi-file-earmark-text fs-3 text-success"></i>
+                  <h3 id="hojas-impresas">530</h3>
+                  <p>Hojas impresas</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card resumen-card">
+                <div class="card-body">
+                  <i class="bi bi-cash-stack fs-3 text-warning"></i>
+                  <h3 id="ingresos">$375</h3>
+                  <p>Ingresos</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card resumen-card">
+                <div class="card-body">
+                  <i class="bi bi-clock-history fs-3 text-danger"></i>
+                  <h3 id="pendientes">3</h3>
+                  <p>Pendientes</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registrar impresión -->
+          <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header" style="color: white">
+              <h5 class="mb-0">
+                <i class="bi bi-plus-circle"></i>
+                Registrar impresión
+              </h5>
+            </div>
+
+            <div class="card-body">
+              <form id="form-impresiones">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Usuario</label>
+                    <div class="autocomplete-wrap">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="usuario-busqueda"
+                        placeholder="Buscar por nombre o número de control"
+                        autocomplete="off"
+                        required
+                      />
+                      <input type="hidden" id="usuario" />
+                      <div
+                        class="autocomplete-resultados"
+                        id="usuario-resultados"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Documento</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="documento"
+                      placeholder="Nombre del documento"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label class="form-label">Tipo</label>
+                    <select class="form-select" id="tipo">
+                      <option value="BN">Blanco y negro</option>
+                      <option value="color">Color</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-2">
+                    <label class="form-label">Hojas</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="hojas"
+                      min="1"
+                      value="1"
+                    />
+                  </div>
+
+                  <div class="col-md-2">
+                    <label class="form-label">Copias</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="copias"
+                      min="1"
+                      value="1"
+                    />
+                  </div>
+
+                  <div class="col-md-2">
+                    <label class="form-label">Costo</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="total"
+                      readonly
+                    />
+                  </div>
+
+                  <div class="col-md-3 d-flex align-items-end">
+                    <button
+                      class="btn btn-primary w-100"
+                      id="btn-registrar"
+                      type="button"
+                    >
+                      <i class="bi bi-printer"></i>
+                      Registrar
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- Tabla de historial de impresiones -->
+          <div class="panel-tabla">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0 fw-bold">
+                <i class="bi bi-clock-history me-2"></i>
+                Historial de impresiones
+              </h5>
+              <span class="badge bg-primary">
+                Total: <span id="total-registros">0</span>
+              </span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Documento</th>
+                    <th>Tipo</th>
+                    <th class="text-center">Hojas</th>
+                    <th class="text-center">Total</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th class="text-center">Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tabla-impresiones"></tbody>
+              </table>
+              <div class="panel-botones-paginador">
+                <button class="btn btn-primary anterior">Anterior</button>
+                <button class="btn btn-primary siguiente">Siguiente</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/configuracion-store.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/impresiones.js"></script>
+  </body>
+</html>

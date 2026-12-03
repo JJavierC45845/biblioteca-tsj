@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Caja - Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/caja.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link active">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="col-lg-10 content p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Caja</h2>
+
+              <p class="text-muted mb-0">
+                Módulo de caja para gestionar pagos, multas y transacciones de
+                la biblioteca.
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- ESTADO DE CAJA -->
+          <div class="estado-caja">
+            <div class="estado-caja-info">
+              <div class="estado-caja-icon"><i class="bi bi-wallet2"></i></div>
+              <div class="estado-caja-texto">
+                <div class="estado-badge" id="estado-badge">Caja cerrada</div>
+                <h4 id="estado-caja-detalle">
+                  Caja sin abrir · Ingresa el fondo inicial para comenzar
+                </h4>
+                <p id="estado-caja-hora">Aún no se registra apertura hoy</p>
+              </div>
+            </div>
+            <div class="estado-caja-acciones">
+              <button
+                class="btn-caja btn-caja-primario"
+                id="btn-abrir-caja"
+                data-bs-toggle="modal"
+                data-bs-target="#modal-abrir-caja"
+              >
+                <i class="bi bi-unlock"></i> Abrir caja
+              </button>
+              <button
+                class="btn-caja btn-caja-secundario"
+                id="btn-cerrar-caja"
+                style="display: none"
+                data-bs-toggle="modal"
+                data-bs-target="#modal-cierre-caja"
+              >
+                <i class="bi bi-lock"></i> Cerrar caja
+              </button>
+            </div>
+          </div>
+
+          <!-- RESUMEN -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-purple">
+                <div class="card-body">
+                  <i class="bi bi-safe2"></i>
+                  <h3 id="card-fondo-inicial">$0.00</h3>
+                  <p>Fondo inicial</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-green">
+                <div class="card-body">
+                  <i class="bi bi-graph-up-arrow"></i>
+                  <h3 id="card-ingresos">$0.00</h3>
+                  <p>Ingresos de hoy</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-coral">
+                <div class="card-body">
+                  <i class="bi bi-graph-down-arrow"></i>
+                  <h3 id="card-egresos">$0.00</h3>
+                  <p>Egresos de hoy</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-blue">
+                <div class="card-body">
+                  <i class="bi bi-cash-stack"></i>
+                  <h3 id="card-efectivo-esperado">$0.00</h3>
+                  <p>Efectivo esperado en caja</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOLBAR -->
+          <div class="caja-toolbar">
+            <input
+              type="search"
+              class="form-control"
+              id="buscar-transaccion"
+              placeholder="Buscar por persona o folio..."
+            />
+            <div class="filtros ms-auto">
+              <button class="btn-filtro activo">Todas</button>
+              <button class="btn-filtro">Ingresos</button>
+              <button class="btn-filtro">Egresos</button>
+            </div>
+            <button
+              id="boton-nueva-transaccion"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-nueva-transaccion"
+              disabled
+            >
+              Agregar Transacción
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <!-- TRANSACCIONES -->
+            <div class="col-lg-8">
+              <div class="caja-contenido">
+                <h2>
+                  <i class="bi bi-clock-history"></i> Transacciones Recientes
+                </h2>
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Folio</th>
+                        <th>Persona</th>
+                        <th>Concepto</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Fecha</th>
+                        <th class="text-center">Comprobante</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-transacciones"></tbody>
+                  </table>
+                </div>
+
+                <div class="panel-botones-paginador">
+                  <button class="btn btn-primary anterior">Anterior</button>
+                  <span
+                    id="pagina-info-caja"
+                    class="mx-2 align-self-center"
+                  ></span>
+                  <button class="btn btn-primary siguiente">Siguiente</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- INGRESOS POR CONCEPTO -->
+            <div class="col-lg-4">
+              <div class="caja-contenido h-100">
+                <h2><i class="bi bi-pie-chart"></i> Ingresos por Concepto</h2>
+
+                <div class="concepto-item">
+                  <div class="concepto-item-top">
+                    <span class="nombre"
+                      ><span
+                        class="dot"
+                        style="background: var(--coral)"
+                      ></span>
+                      Multas</span
+                    >
+                    <span class="monto" id="ic-multas-monto">$0.00</span>
+                  </div>
+                  <div class="concepto-bar">
+                    <div
+                      class="concepto-bar-fill"
+                      id="ic-multas-bar"
+                      style="width: 0%; background: var(--coral)"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="concepto-item">
+                  <div class="concepto-item-top">
+                    <span class="nombre"
+                      ><span class="dot" style="background: var(--blue)"></span>
+                      Impresiones</span
+                    >
+                    <span class="monto" id="ic-impresiones-monto">$0.00</span>
+                  </div>
+                  <div class="concepto-bar">
+                    <div
+                      class="concepto-bar-fill"
+                      id="ic-impresiones-bar"
+                      style="width: 0%; background: var(--blue)"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="concepto-item">
+                  <div class="concepto-item-top">
+                    <span class="nombre"
+                      ><span
+                        class="dot"
+                        style="background: var(--green)"
+                      ></span>
+                      Otros ingresos</span
+                    >
+                    <span class="monto" id="ic-otros-monto">$0.00</span>
+                  </div>
+                  <div class="concepto-bar">
+                    <div
+                      class="concepto-bar-fill"
+                      id="ic-otros-bar"
+                      style="width: 0%; background: var(--green)"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="concepto-item">
+                  <div class="concepto-item-top">
+                    <span class="nombre" style="color: var(--muted)"
+                      >Total del turno</span
+                    >
+                    <span class="monto" id="ic-total-monto">$0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Abrir caja -->
+    <div
+      class="modal fade"
+      id="modal-abrir-caja"
+      tabindex="-1"
+      aria-labelledby="modalAbrirCajaLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalAbrirCajaLabel">
+              <i class="bi bi-unlock"></i> Abrir Caja
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label">Cajero(a)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="input-cajero"
+                  value="Admin. Sistema"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Hora de apertura</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="input-hora-apertura"
+                  disabled
+                />
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">Fondo inicial</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="input-fondo-inicial"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                    value="500"
+                  />
+                </div>
+                <small class="text-muted">
+                  Monto en efectivo con el que se inicia el turno de caja.
+                </small>
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">Notas (opcional)</label>
+                <textarea
+                  class="form-control"
+                  id="input-notas-apertura"
+                  rows="2"
+                  placeholder="Observaciones de apertura"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-confirmar-apertura"
+              data-bs-dismiss="modal"
+            >
+              <i class="bi bi-unlock"></i> Abrir caja
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nueva transacción -->
+    <div
+      class="modal fade"
+      id="modal-nueva-transaccion"
+      tabindex="-1"
+      aria-labelledby="modalNuevaTransaccionLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalNuevaTransaccionLabel">
+              <i class="bi bi-plus-circle"></i> Nueva Transacción
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="form-nueva-transaccion">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Tipo de movimiento</label>
+                  <select class="form-select" id="nt-tipo-pago" required>
+                    <option value="Ingreso">Ingreso</option>
+                    <option value="Egreso">Egreso</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Concepto</label>
+                  <select class="form-select" id="nt-concepto" required>
+                    <option value="Multa">Multa</option>
+                    <option value="Impresion">Impresión</option>
+                    <option value="Gasto">Gasto operativo</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+
+                <div class="col-md-12">
+                  <label class="form-label">Persona / Proveedor</label>
+                  <div class="autocomplete-wrap">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="nt-persona"
+                      placeholder="Nombre, número de control o proveedor"
+                      autocomplete="off"
+                      required
+                    />
+                    <input type="hidden" id="nt-id-usuario" />
+                    <div
+                      class="autocomplete-resultados"
+                      id="nt-persona-resultados"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="col-md-12">
+                  <label class="form-label">Detalle (opcional)</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nt-detalle"
+                    placeholder="Ej. El Señor de los Anillos, 15 hojas B/N..."
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Monto</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="nt-monto"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Método de pago</label>
+                  <select class="form-select" id="nt-metodo">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                  </select>
+                </div>
+
+                <div class="col-md-12">
+                  <label class="form-label">Notas (opcional)</label>
+                  <textarea
+                    class="form-control"
+                    id="nt-notas"
+                    rows="2"
+                    placeholder="Detalle adicional del movimiento"
+                  ></textarea>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-guardar-transaccion"
+            >
+              Guardar transacción
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Cierre de caja (arqueo) -->
+    <div
+      class="modal fade"
+      id="modal-cierre-caja"
+      tabindex="-1"
+      aria-labelledby="modalCierreCajaLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalCierreCajaLabel">
+              <i class="bi bi-lock"></i> Cierre de Caja · Arqueo
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="arqueo-linea">
+              <span>Fondo inicial</span>
+              <span id="arqueo-fondo-inicial">$0.00</span>
+            </div>
+            <div class="arqueo-linea">
+              <span>+ Ingresos del día</span>
+              <span id="arqueo-ingresos">$0.00</span>
+            </div>
+            <div class="arqueo-linea">
+              <span>- Egresos del día</span>
+              <span id="arqueo-egresos">$0.00</span>
+            </div>
+            <div class="arqueo-linea">
+              <span>Efectivo esperado en sistema</span>
+              <span id="arqueo-esperado">$0.00</span>
+            </div>
+
+            <div class="mt-3">
+              <label class="form-label">Efectivo físico contado</label>
+              <input
+                type="number"
+                class="form-control"
+                id="efectivo-contado"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+              />
+            </div>
+
+            <div class="arqueo-diferencia ok mt-3">
+              <span>Diferencia</span>
+              <span>$0.00</span>
+            </div>
+
+            <div class="mt-3">
+              <label class="form-label">Notas de cierre (opcional)</label>
+              <textarea
+                class="form-control"
+                id="input-notas-cierre"
+                rows="2"
+                placeholder="Observaciones del corte de caja"
+              ></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-confirmar-cierre"
+              data-bs-dismiss="modal"
+            >
+              Confirmar cierre
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Comprobante -->
+    <div
+      class="modal fade"
+      id="modal-comprobante"
+      tabindex="-1"
+      aria-labelledby="modalComprobanteLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalComprobanteLabel">
+              <i class="bi bi-receipt"></i> Comprobante de Transacción
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="comprobante-linea">
+              <span>Folio</span>
+              <span id="comp-folio">—</span>
+            </div>
+            <div class="comprobante-linea">
+              <span>Persona</span>
+              <span id="comp-persona">—</span>
+            </div>
+            <div class="comprobante-linea">
+              <span>Concepto</span>
+              <span id="comp-concepto">—</span>
+            </div>
+            <div class="comprobante-linea">
+              <span>Tipo</span>
+              <span id="comp-tipo">—</span>
+            </div>
+            <div class="comprobante-linea">
+              <span>Método de pago</span>
+              <span id="comp-metodo">—</span>
+            </div>
+
+            <div class="comprobante-total">
+              <span>Monto</span>
+              <span id="comp-monto">$0.00</span>
+            </div>
+
+            <p class="comprobante-folio">
+              Biblioteca TSJ · Comprobante digital simple
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="window.print()"
+            >
+              <i class="bi bi-printer"></i> Imprimir
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Archivos JS -->
+    <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/caja.js"></script>
+  </body>
+</html>

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Configuración - Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/configuracion.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link active">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Configuración del Sistema</h2>
+              <p class="text-muted mb-0">
+                Parámetros globales de la biblioteca y respaldo de datos.
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- RESUMEN -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="card resumen-card accent-purple">
+                <div class="card-body">
+                  <i class="bi bi-building"></i>
+                  <h3 id="resumen-institucion">—</h3>
+                  <p>Institución configurada</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card resumen-card accent-blue">
+                <div class="card-body">
+                  <i class="bi bi-clock-history"></i>
+                  <h3 id="resumen-ultimo-respaldo">Sin respaldos aún</h3>
+                  <p>Último respaldo</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card resumen-card accent-green">
+                <div class="card-body">
+                  <i class="bi bi-shield-check"></i>
+                  <h3 id="resumen-frecuencia-respaldo">—</h3>
+                  <p>Frecuencia de respaldo</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- INSTITUCIÓN -->
+            <div class="col-lg-6">
+              <div class="panel-config">
+                <div class="panel-config-header">
+                  <span class="panel-config-icon purple"
+                    ><i class="bi bi-building"></i
+                  ></span>
+                  <div>
+                    <h5>Institución</h5>
+                    <p>Nombre y logo que se muestran en todo el sistema</p>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-12">
+                    <label class="form-label">Nombre de la escuela</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="cfg-nombre-institucion"
+                    />
+                  </div>
+
+                  <div class="col-md-12">
+                    <label class="form-label">Campus</label>
+                    <input type="text" class="form-control" id="cfg-campus" />
+                  </div>
+
+                  <div class="col-md-12">
+                    <label class="form-label">Apariencia</label>
+                    <select class="form-select" id="cfg-tema-apariencia">
+                      <option value="auto">Automático del sistema</option>
+                      <option value="claro">Claro</option>
+                      <option value="oscuro">Oscuro glass</option>
+                    </select>
+                    <div class="form-text text-muted">
+                      Automático respeta el modo claro u oscuro de Windows,
+                      Android, iOS o el navegador.
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <label class="form-label">Logo institucional</label>
+                    <div class="logo-upload">
+                      <div class="logo-preview" id="cfg-logo-preview">
+                        <i class="bi bi-mortarboard"></i>
+                      </div>
+                      <input
+                        id="cfg-logo-institucional"
+                        type="file"
+                        class="form-control"
+                        accept="image/*"
+                      />
+                    </div>
+                    <div class="form-text text-muted mt-2">
+                      Se guarda en la configuración del sistema y se muestra en
+                      la barra lateral.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RESPALDO DE DATOS -->
+            <div class="col-lg-6">
+              <div class="panel-config">
+                <div class="panel-config-header">
+                  <span class="panel-config-icon green"
+                    ><i class="bi bi-cloud-arrow-up"></i
+                  ></span>
+                  <div>
+                    <h5>Respaldo de Datos</h5>
+                    <p>Copias de seguridad de la base de datos</p>
+                  </div>
+                </div>
+
+                <div class="respaldo-estado">
+                  <div class="respaldo-estado-icon">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                  <div class="respaldo-estado-texto">
+                    <strong id="respaldo-estado-titulo"
+                      >Sin respaldos registrados</strong
+                    >
+                    <span id="respaldo-estado-detalle"
+                      >Genera el primero con el botón de abajo</span
+                    >
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-8">
+                    <label class="form-label">Frecuencia automática</label>
+                    <select class="form-select" id="cfg-frecuencia-respaldo">
+                      <option value="Diaria">Diaria</option>
+                      <option value="Cada 12 horas">Cada 12 horas</option>
+                      <option value="Semanal">Semanal</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Hora</label>
+                    <input
+                      type="time"
+                      class="form-control"
+                      id="cfg-hora-respaldo"
+                    />
+                  </div>
+                </div>
+
+                <button class="btn-respaldar" id="btn-generar-respaldo">
+                  <i class="bi bi-cloud-arrow-up"></i> Generar respaldo ahora
+                </button>
+
+                <div class="historial-respaldos">
+                  <label class="form-label mb-2">Historial reciente</label>
+                  <div id="historial-respaldos-lista"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DÍAS DE PRÉSTAMO POR TIPO DE USUARIO -->
+            <div class="col-lg-6">
+              <div class="panel-config">
+                <div class="panel-config-header">
+                  <span class="panel-config-icon blue"
+                    ><i class="bi bi-calendar-range"></i
+                  ></span>
+                  <div>
+                    <h5>Días Máximos de Préstamo</h5>
+                    <p>Configurable por tipo de usuario</p>
+                  </div>
+                </div>
+
+                <table class="tabla-politicas">
+                  <thead>
+                    <tr>
+                      <th>Tipo de usuario</th>
+                      <th>Libros</th>
+                      <th>Laptops</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="rol-tag"
+                          ><span
+                            class="dot"
+                            style="background: var(--green)"
+                          ></span>
+                          Alumno</span
+                        >
+                      </td>
+                      <td>
+                        <input type="number" id="dias-alumno-libro" min="1" />
+                      </td>
+                      <td>
+                        <input type="number" id="dias-alumno-laptop" min="1" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="rol-tag"
+                          ><span class="dot" style="background: #f5a623"></span>
+                          Docente</span
+                        >
+                      </td>
+                      <td>
+                        <input type="number" id="dias-docente-libro" min="1" />
+                      </td>
+                      <td>
+                        <input type="number" id="dias-docente-laptop" min="1" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="rol-tag"
+                          ><span
+                            class="dot"
+                            style="background: var(--blue)"
+                          ></span>
+                          Bibliotecario</span
+                        >
+                      </td>
+                      <td>
+                        <input
+                          type="number"
+                          id="dias-bibliotecario-libro"
+                          min="1"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="number"
+                          id="dias-bibliotecario-laptop"
+                          min="1"
+                        />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="form-text text-muted mt-3">
+                  Días naturales contados desde la fecha de entrega hasta el
+                  vencimiento.
+                </div>
+              </div>
+            </div>
+
+            <!-- COSTOS DE IMPRESIÓN Y MULTAS -->
+            <div class="col-lg-6">
+              <div class="panel-config">
+                <div class="panel-config-header">
+                  <span class="panel-config-icon coral"
+                    ><i class="bi bi-cash-coin"></i
+                  ></span>
+                  <div>
+                    <h5>Costos e Impresión</h5>
+                    <p>Tarifas usadas en Impresiones y Multas</p>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Costo por hoja B/N</label>
+                    <div class="input-group">
+                      <span class="input-group-text">$</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="cfg-costo-bn"
+                        step="0.10"
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Costo por hoja Color</label>
+                    <div class="input-group">
+                      <span class="input-group-text">$</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="cfg-costo-color"
+                        step="0.10"
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Multa diaria por retraso</label>
+                    <div class="input-group">
+                      <span class="input-group-text">$</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="cfg-multa-diaria"
+                        step="0.50"
+                        min="0"
+                      />
+                    </div>
+                    <div class="form-text text-muted">
+                      Por libro o laptop retrasado, por día.
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label"
+                      >Fondo inicial predeterminado (Caja)</label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text">$</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="cfg-fondo-inicial"
+                        step="50"
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <label class="form-label"
+                      >Umbral de stock crítico (tóner / hojas)</label
+                    >
+                    <div class="input-group">
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="cfg-umbral-stock"
+                        min="0"
+                        max="100"
+                      />
+                      <span class="input-group-text">%</span>
+                    </div>
+                    <div class="form-text text-muted">
+                      Se dispara la alerta de stock crítico en el Dashboard
+                      cuando el inventario de consumibles llegue a este
+                      porcentaje.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONSUMIBLES DE IMPRESIÓN -->
+            <div class="col-lg-6">
+              <div class="panel-config">
+                <div class="panel-config-header">
+                  <span class="panel-config-icon blue"
+                    ><i class="bi bi-printer"></i
+                  ></span>
+                  <div>
+                    <h5>Consumibles de Impresión</h5>
+                    <p>Existencias que alimentan las notificaciones críticas</p>
+                  </div>
+                </div>
+
+                <div class="tabla-consumibles-wrap">
+                  <table class="tabla-politicas tabla-consumibles">
+                    <thead>
+                      <tr>
+                        <th>Consumible</th>
+                        <th>Actual</th>
+                        <th>Mínimo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-consumibles">
+                      <tr>
+                        <td colspan="3" class="text-muted">
+                          Cargando consumibles...
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="form-text text-muted mt-3">
+                  Si la existencia actual llega al mínimo o queda en cero,
+                  aparecerá una alerta prioritaria en la campana.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BARRA DE GUARDAR -->
+          <div class="barra-guardar">
+            <p>
+              <i class="bi bi-info-circle me-1"></i> Los cambios se aplican a
+              todos los módulos del sistema.
+            </p>
+            <button class="btn-guardar-config" id="btn-guardar-config">
+              <i class="bi bi-check-lg"></i> Guardar cambios
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Archivos JS -->
+    <script src="js/auth.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/configuracion.js"></script>
+  </body>
+</html>

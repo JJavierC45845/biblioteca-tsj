@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Carreras - Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/carreras.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link active">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <main class="col-lg-10 p-4">
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Carreras</h2>
+              <p class="text-muted mb-0">
+                Catálogo institucional usado por alumnos, usuarios y recursos.
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <section class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="carrera-resumen-card">
+                <span><i class="bi bi-mortarboard"></i></span>
+                <div>
+                  <p>Total registradas</p>
+                  <h3 id="total-carreras">0</h3>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-carreras">
+            <div class="panel-carreras-header">
+              <div>
+                <h5>Catálogo de carreras</h5>
+                <p>Agrega, edita o elimina carreras institucionales.</p>
+              </div>
+            </div>
+
+            <div class="carreras-toolbar mb-4">
+              <input
+                type="text"
+                class="form-control"
+                id="buscar-carrera-input"
+                placeholder="Buscar carrera..."
+                autocomplete="off"
+              />
+
+              <form class="carreras-form" id="form-carrera">
+                <input type="hidden" id="carrera-id-editar" />
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nueva-carrera"
+                  placeholder="Ej. Ingeniería en Inteligencia Artificial"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-agregar-carrera">
+                  <i class="bi bi-plus-lg"></i>
+                  <span id="texto-boton-carrera">Agregar</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-cancelar-edicion d-none"
+                  id="cancelar-edicion-carrera"
+                >
+                  Cancelar
+                </button>
+              </form>
+            </div>
+
+            <div class="row g-4" id="carreras-container">
+              <p class="text-muted">Cargando carreras...</p>
+            </div>
+
+            <div class="panel-botones-paginador">
+              <button class="btn btn-primary anterior">Anterior</button>
+              <span id="pagina-info-carreras" class="mx-2 align-self-center"></span>
+              <button class="btn btn-primary siguiente">Siguiente</button>
+            </div>
+
+            <p class="text-muted small mb-0 mt-3">
+              Solo se pueden eliminar carreras que todavía no estén asociadas a
+              alumnos o libros.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>Sin notificaciones cargadas</strong>
+        <p>Las alertas prioritarias aparecerán aquí.</p>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/carreras.js"></script>
+  </body>
+</html>

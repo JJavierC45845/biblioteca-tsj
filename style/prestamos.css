@@ -1,0 +1,324 @@
+.panel-tabla {
+  background: var(--surface);
+  padding: 26px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.tabla-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tabla-header h4 {
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.filtros {
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  padding: 5px;
+  border-radius: 14px;
+}
+
+.btn-filtro {
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  transition: 0.25s ease;
+}
+
+.btn-filtro:hover {
+  color: var(--ink);
+}
+
+.btn-filtro.activo {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 6px 16px rgba(54, 37, 92, 0.3);
+}
+
+/* TABLA */
+.panel-tabla .table {
+  margin-bottom: 0;
+}
+
+.panel-tabla .table thead th {
+  border: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  padding-bottom: 12px;
+}
+
+.panel-tabla .table td {
+  border-color: var(--border);
+  font-size: 0.9rem;
+  padding: 13px 10px;
+}
+
+.panel-tabla .table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.panel-tabla .table tbody tr:hover {
+  background: var(--bg);
+}
+
+/* ESTADOS */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.estado-activo {
+  background: var(--green-pale);
+  color: #049864;
+}
+
+.estado-devuelto {
+  background: rgba(255, 193, 7, 0.15);
+  color: #a3790a;
+}
+
+.estado-espera {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral-dark);
+}
+
+.estado-vencido {
+  background: rgba(220, 53, 69, 0.12);
+  color: #dc3545;
+}
+
+.btn-tabla {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.btn-tabla:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(54, 37, 92, 0.3);
+}
+
+/* Botones de acción en la tabla (renovar / devolución) */
+.panel-tabla .btn-sm {
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: 0.2s ease;
+}
+
+.panel-tabla .btn-sm:hover {
+  transform: translateY(-2px);
+}
+
+.panel-tabla .btn-primary {
+  background: var(--blue);
+  border: none;
+  box-shadow: 0 6px 14px rgba(10, 142, 251, 0.3);
+}
+
+.panel-tabla .btn-success {
+  background: var(--green);
+  border: none;
+  box-shadow: 0 6px 14px rgba(0, 195, 122, 0.3);
+}
+
+/* PAGINADOR */
+.panel-botones-paginador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.paginador-meta {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.btn.btn-primary.anterior,
+.btn.btn-primary.siguiente {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: 0.25s ease;
+}
+
+.btn.btn-primary.anterior:hover,
+.btn.btn-primary.siguiente:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.btn.btn-primary.anterior:disabled,
+.btn.btn-primary.siguiente:disabled {
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-shadow: 0 10px 22px rgba(54, 37, 92, 0.25);
+  transition: 0.25s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(54, 37, 92, 0.32);
+  color: white;
+}
+
+/* ===================================
+   MODALES
+=================================== */
+
+.modal-content {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(20, 12, 36, 0.35);
+}
+
+/* HEADER */
+.modal-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 18px 24px;
+}
+
+.modal-header .modal-title {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BOTON CERRAR */
+.modal-header .btn-close {
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+/* BODY */
+.modal-body {
+  padding: 26px;
+}
+
+/* ALERTAS */
+.modal-body .alert {
+  border: none;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  padding: 14px 18px;
+}
+
+.alert-info {
+  background: var(--blue-pale);
+  color: #0670c9;
+}
+
+.alert-primary {
+  background: var(--primary-pale);
+  color: var(--primary-dark);
+}
+
+/* INPUTS */
+.modal-body .form-control,
+.modal-body .form-select {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  min-height: 48px;
+  transition: 0.25s ease;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.14);
+}
+
+/* LABELS */
+.modal-body .form-label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+/* FOOTER */
+.modal-footer {
+  border: none;
+  padding: 18px 24px;
+  background: var(--bg);
+}
+
+.modal-footer .btn-success {
+  background: linear-gradient(135deg, var(--green), #04a86a);
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(0, 195, 122, 0.3);
+}
+
+.modal-footer .btn-success:hover {
+  transform: translateY(-2px);
+}
+
+.modal-footer .btn-secondary {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.modal-footer .btn-secondary:hover {
+  background: var(--border);
+}

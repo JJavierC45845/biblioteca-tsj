@@ -1,0 +1,753 @@
+/* ==========================================
+   TARJETAS DE RESUMEN
+========================================== */
+.resumen-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.resumen-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent, var(--primary));
+}
+
+.resumen-card.accent-purple { --accent: var(--primary); }
+.resumen-card.accent-blue { --accent: var(--blue); }
+.resumen-card.accent-green { --accent: var(--green); }
+.resumen-card.accent-coral { --accent: var(--coral); }
+
+.resumen-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.resumen-card .card-body {
+  padding: 22px;
+}
+
+.resumen-card i {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem !important;
+  margin-bottom: 12px;
+  color: white !important;
+  background: var(--accent, var(--primary));
+}
+
+.resumen-card h3 {
+  color: var(--ink);
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  margin-bottom: 2px;
+  font-size: 1.6rem;
+}
+
+.resumen-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* ==========================================
+   AVISO DE POLÍTICA (lista de espera)
+========================================== */
+.aviso-politica {
+  background: linear-gradient(135deg, var(--blue-pale), var(--primary-pale));
+  border: 1px solid rgba(10, 142, 251, 0.15);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.aviso-politica .icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.aviso-politica p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.aviso-politica strong {
+  color: var(--accent-text);
+}
+
+/* ==========================================
+   BOTÓN NUEVA RESERVA
+========================================== */
+#abrir-modal-reserva {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 22px rgba(54, 37, 92, 0.28);
+  transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#abrir-modal-reserva:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(54, 37, 92, 0.35);
+}
+
+/* ==========================================
+   TOOLBAR / FILTROS
+========================================== */
+.reservas-toolbar {
+  background: var(--surface);
+  padding: 16px 20px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reservas-toolbar .form-control {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  height: 44px;
+  max-width: 240px;
+}
+
+.reservas-toolbar .form-control:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.12);
+}
+
+.filtros {
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  padding: 5px;
+  border-radius: 14px;
+}
+
+.btn-filtro {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  transition: 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-filtro:hover {
+  color: var(--ink);
+}
+
+.btn-filtro.activo {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 6px 16px rgba(54, 37, 92, 0.3);
+}
+
+/* ==========================================
+   PANEL Y TABLA
+========================================== */
+.panel-tabla {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  height: 100%;
+}
+
+.panel-tabla h5 {
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  border: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  padding-bottom: 12px;
+}
+
+.table td {
+  vertical-align: middle;
+  border-color: var(--border);
+  font-size: 0.89rem;
+  padding: 13px 10px;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--bg);
+}
+
+.usuario-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.usuario-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-pale);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recurso-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recurso-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.recurso-icon.libro {
+  background: linear-gradient(140deg, var(--primary), var(--primary-dark));
+}
+
+.recurso-icon.laptop {
+  background: linear-gradient(140deg, #4fb0ff, var(--blue));
+}
+
+.recurso-icon.sala {
+  background: linear-gradient(140deg, #3ee0a4, var(--green));
+}
+
+/* BADGES DE ESTADO */
+.badge-estado {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-estado::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-estado.espera {
+  background: rgba(255, 193, 7, 0.15);
+  color: var(--status-warning-text);
+}
+
+.badge-estado.lista {
+  background: var(--green-pale);
+  color: var(--status-success-text);
+}
+
+.badge-estado.recogida {
+  background: var(--blue-pale);
+  color: var(--status-info-text);
+}
+
+.badge-estado.cancelada {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--status-danger-text);
+}
+
+.badge-estado.vencida {
+  background: rgba(220, 53, 69, 0.14);
+  color: var(--status-danger-text);
+}
+
+/* ACCIONES */
+.btn-accion {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s ease;
+}
+
+.btn-accion:hover {
+  transform: translateY(-2px);
+}
+
+.btn-recoger {
+  color: var(--status-success-text);
+  background: rgba(25, 135, 84, 0.12);
+}
+
+.btn-recoger:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.btn-notificar {
+  background: var(--green-pale);
+  color: var(--status-success-text);
+}
+
+.btn-notificar:hover {
+  background: var(--green);
+  color: white;
+}
+
+.btn-cancelar {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral);
+}
+
+.btn-cancelar:hover {
+  background: var(--coral);
+  color: white;
+}
+
+/* ==========================================
+   LISTA DE ESPERA POR RECURSO
+========================================== */
+.espera-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.espera-item:last-child {
+  border-bottom: none;
+}
+
+.espera-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.espera-item-top .nombre {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.espera-item-top .contador {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--primary-pale);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.espera-cola {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.espera-cola span {
+  font-size: 0.74rem;
+  background: var(--bg);
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.espera-cola span.turno-1 {
+  background: var(--green-pale);
+  color: var(--status-success-text);
+  font-weight: 600;
+}
+
+/* ==========================================
+   MODAL NUEVA RESERVA
+========================================== */
+.modal-content {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(20, 12, 36, 0.35);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 18px 24px;
+}
+
+.modal-header .modal-title {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-body .form-label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  min-height: 46px;
+  transition: 0.25s ease;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.14);
+}
+
+.modal-body .alert {
+  border: none;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  padding: 12px 16px;
+}
+
+.modal-body .alert-info {
+  background: var(--blue-pale);
+  color: var(--status-info-text);
+}
+
+.modal-footer {
+  border: none;
+  padding: 18px 24px;
+  background: var(--bg);
+}
+
+.modal-footer .btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: none;
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(54, 37, 92, 0.3);
+}
+
+.modal-footer .btn-secondary {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* ==========================================
+   PAGINADOR
+========================================== */
+.panel-botones-paginador {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn.btn-primary.anterior,
+.btn.btn-primary.siguiente {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn.btn-primary.anterior:hover,
+.btn.btn-primary.siguiente:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn.btn-primary.anterior:disabled,
+.btn.btn-primary.siguiente:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#pagina-info-reservas {
+  font-weight: 600;
+  color: var(--muted, #6c757d);
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   TARJETAS DE RESUMEN CLICABLES
+========================================== */
+.resumen-card.clicable {
+  cursor: pointer;
+}
+
+.resumen-card.clicable:active {
+  transform: translateY(-1px);
+}
+
+.resumen-card.seleccionada {
+  outline: 2px solid var(--primary-light, var(--primary));
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   BUSCADOR INTELIGENTE (autocompletar) DEL MODAL
+========================================== */
+.autocomplete-wrap {
+  position: relative;
+}
+
+.autocomplete-resultados {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--border, #e5e0f0);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+  max-height: 220px;
+  overflow-y: auto;
+  display: none;
+}
+
+.autocomplete-resultados.activo {
+  display: block;
+}
+
+.autocomplete-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border, #eee);
+  font-size: 0.86rem;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover {
+  background: var(--bg, #f5f4fa);
+}
+
+.autocomplete-item .icono {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.autocomplete-item .icono.usuario {
+  background: var(--primary);
+}
+
+.autocomplete-item .icono.libro {
+  background: var(--primary);
+}
+
+.autocomplete-item .icono.laptop {
+  background: var(--blue);
+}
+
+.autocomplete-item .texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.autocomplete-item .texto .principal {
+  font-weight: 600;
+  color: var(--ink, #222);
+}
+
+.autocomplete-item .texto .secundario {
+  font-size: 0.74rem;
+  color: var(--muted, #888);
+}
+
+.autocomplete-item .disponibilidad {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.autocomplete-item .disponibilidad.si {
+  background: var(--green-pale, #e3f9ee);
+  color: var(--status-success-text);
+}
+
+.autocomplete-item .disponibilidad.no {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral-dark, #c62841);
+}
+
+.autocomplete-item.sin-resultados {
+  color: var(--muted, #888);
+  cursor: default;
+  justify-content: center;
+}
+
+.autocomplete-item.sin-resultados:hover {
+  background: transparent;
+}
+
+/* Chip de selección confirmada dentro del modal */
+.seleccion-chip {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg, #f5f4fa);
+  border: 1.5px solid var(--border, #e5e0f0);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+.seleccion-chip.activo {
+  display: flex;
+}
+
+.seleccion-chip .icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+
+.seleccion-chip .texto {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+}
+
+.seleccion-chip .texto strong {
+  display: block;
+  color: var(--ink, #222);
+}
+
+.seleccion-chip .texto span {
+  font-size: 0.76rem;
+  color: var(--muted, #888);
+}
+
+.seleccion-chip .quitar {
+  border: none;
+  background: transparent;
+  color: var(--muted, #888);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.seleccion-chip .quitar:hover {
+  color: var(--coral-dark, #c62841);
+}
+
+@media (max-width: 992px) {
+  .reservas-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

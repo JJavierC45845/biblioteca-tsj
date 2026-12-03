@@ -1,0 +1,550 @@
+/* ==========================================
+   TOOLBAR DE GENERACIÓN
+========================================== */
+.reportes-toolbar {
+  background: var(--surface);
+  padding: 18px 20px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reportes-toolbar .form-select,
+.reportes-toolbar .form-control {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  height: 44px;
+  max-width: 200px;
+}
+
+.reportes-toolbar .form-select:focus,
+.reportes-toolbar .form-control:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.12);
+}
+
+.btn-exportar {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-exportar.pdf {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral-dark);
+}
+
+.btn-exportar.pdf:hover {
+  background: var(--coral);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-exportar.excel {
+  background: var(--green-pale);
+  color: #049864;
+}
+
+.btn-exportar.excel:hover {
+  background: var(--green);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   TARJETAS DE RESUMEN (dashboard de disponibilidad)
+========================================== */
+.resumen-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.resumen-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent, var(--primary));
+}
+
+.resumen-card.accent-purple { --accent: var(--primary); }
+.resumen-card.accent-blue { --accent: var(--blue); }
+.resumen-card.accent-green { --accent: var(--green); }
+.resumen-card.accent-coral { --accent: var(--coral); }
+
+.resumen-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.resumen-card .card-body {
+  padding: 22px;
+}
+
+.resumen-card i {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem !important;
+  margin-bottom: 12px;
+  color: white !important;
+  background: var(--accent, var(--primary));
+}
+
+.resumen-card h3 {
+  color: var(--ink);
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  margin-bottom: 2px;
+  font-size: 1.6rem;
+}
+
+.resumen-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* ==========================================
+   PANEL GENÉRICO
+========================================== */
+.panel-reporte {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  height: 100%;
+}
+
+.panel-reporte h5 {
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-container canvas {
+  max-height: 240px;
+}
+
+/* ==========================================
+   DISPONIBILIDAD (barras de progreso)
+========================================== */
+.disponibilidad-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.disponibilidad-item:last-child {
+  border-bottom: none;
+}
+
+.disponibilidad-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+.disponibilidad-top .nombre {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.disponibilidad-top .valor {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.disponibilidad-bar {
+  height: 9px;
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.disponibilidad-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+}
+
+/* ==========================================
+   RANKING (más solicitados / más préstamos)
+========================================== */
+.top-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-list-item:last-child {
+  border-bottom: none;
+}
+
+.top-rank {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.top-list-item:nth-child(1) .top-rank {
+  background: linear-gradient(135deg, #ffd166, #f5a623);
+  color: white;
+}
+.top-list-item:nth-child(2) .top-rank {
+  background: linear-gradient(135deg, #cfd8e3, #94a3b8);
+  color: white;
+}
+.top-list-item:nth-child(3) .top-rank {
+  background: linear-gradient(135deg, #e0a86f, #c47f3f);
+  color: white;
+}
+
+.top-list-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-list-info .name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-list-info .sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.top-list-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-pale);
+  padding: 4px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   INGRESOS POR CONCEPTO
+========================================== */
+.concepto-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.concepto-item:last-child {
+  border-bottom: none;
+}
+
+.concepto-item-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.87rem;
+}
+
+.concepto-item-top .nombre {
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.concepto-item-top .nombre .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.concepto-item-top .monto {
+  font-weight: 700;
+  color: var(--ink);
+  font-family: "Sora", sans-serif;
+}
+
+.concepto-bar {
+  height: 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.concepto-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+}
+
+/* ==========================================
+   INVENTARIO DE BAJAS
+========================================== */
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  border: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  padding-bottom: 12px;
+}
+
+.table td {
+  vertical-align: middle;
+  border-color: var(--border);
+  font-size: 0.88rem;
+  padding: 13px 10px;
+}
+
+.table tbody tr:hover {
+  background: var(--bg);
+}
+
+.badge-motivo {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-motivo::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-motivo.danado {
+  background: rgba(255, 193, 7, 0.15);
+  color: #a3790a;
+}
+
+.badge-motivo.perdido {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral-dark);
+}
+
+.badge-motivo.obsoleto {
+  background: var(--blue-pale);
+  color: #0670c9;
+}
+
+/* ==========================================
+   BUSCADOR INTELIGENTE (autocompletar) EN MODALES
+========================================== */
+.autocomplete-wrap {
+  position: relative;
+}
+
+.autocomplete-resultados {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--border, #e5e0f0);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+  max-height: 220px;
+  overflow-y: auto;
+  display: none;
+}
+
+.autocomplete-resultados.activo {
+  display: block;
+}
+
+.autocomplete-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border, #eee);
+  font-size: 0.86rem;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover {
+  background: var(--bg, #f5f4fa);
+}
+
+.autocomplete-item .icono {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.autocomplete-item .icono.libro {
+  background: var(--primary);
+}
+
+.autocomplete-item .icono.laptop {
+  background: var(--blue);
+}
+
+.autocomplete-item .texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.autocomplete-item .texto .principal {
+  font-weight: 600;
+  color: var(--ink, #222);
+}
+
+.autocomplete-item .texto .secundario {
+  font-size: 0.74rem;
+  color: var(--muted, #888);
+}
+
+.autocomplete-item .disponibilidad {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.autocomplete-item .disponibilidad.si {
+  background: var(--green-pale, #e3f9ee);
+  color: #049864;
+}
+
+.autocomplete-item .disponibilidad.no {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral-dark, #c62841);
+}
+
+.autocomplete-item.sin-resultados {
+  color: var(--muted, #888);
+  cursor: default;
+  justify-content: center;
+}
+
+.autocomplete-item.sin-resultados:hover {
+  background: transparent;
+}
+
+.seleccion-chip {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg, #f5f4fa);
+  border: 1.5px solid var(--border, #e5e0f0);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+.seleccion-chip.activo {
+  display: flex;
+}
+
+.seleccion-chip .icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+
+.seleccion-chip .texto {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+}
+
+.seleccion-chip .texto strong {
+  display: block;
+  color: var(--ink, #222);
+}
+
+.seleccion-chip .texto span {
+  font-size: 0.76rem;
+  color: var(--muted, #888);
+}
+
+.seleccion-chip .quitar {
+  border: none;
+  background: transparent;
+  color: var(--muted, #888);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.seleccion-chip .quitar:hover {
+  color: var(--coral-dark, #c62841);
+}
+
+@media (max-width: 992px) {
+  .reportes-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

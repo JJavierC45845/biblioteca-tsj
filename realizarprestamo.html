@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Realizar Préstamo - Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/realizarprestamo.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link active">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Realizar Préstamo</h2>
+              <p class="text-muted mb-0">
+                Registra el préstamo de un libro o laptop para un usuario de la
+                comunidad TSJ.
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <a href="prestamos.html" class="btn btn-light">
+                <i class="bi bi-arrow-left"></i> Volver a Préstamos
+              </a>
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- STEPPER -->
+          <div class="stepper" id="stepper">
+            <div class="stepper-paso activo" data-paso="1">
+              <div class="stepper-circulo">1</div>
+              <div class="stepper-texto">
+                <span class="label">Paso 1</span>
+                <span class="nombre">Usuario</span>
+              </div>
+            </div>
+            <div class="stepper-linea"></div>
+            <div class="stepper-paso" data-paso="2">
+              <div class="stepper-circulo">2</div>
+              <div class="stepper-texto">
+                <span class="label">Paso 2</span>
+                <span class="nombre">Recurso</span>
+              </div>
+            </div>
+            <div class="stepper-linea"></div>
+            <div class="stepper-paso" data-paso="3">
+              <div class="stepper-circulo">3</div>
+              <div class="stepper-texto">
+                <span class="label">Paso 3</span>
+                <span class="nombre">Confirmación</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ PASO 1: USUARIO ============ -->
+          <section class="paso-contenido activo" id="paso-1">
+            <div class="panel-paso">
+              <h4><i class="bi bi-person-search me-2"></i>Buscar usuario</h4>
+              <p class="subtitulo-paso">
+                Busca por nombre, matrícula o número de control.
+              </p>
+
+              <!-- Tarjeta de usuario ya seleccionado -->
+              <div
+                class="tarjeta-seleccion"
+                id="tarjeta-usuario-seleccionado"
+                style="display: none"
+              >
+                <div class="tarjeta-seleccion-icon">
+                  <i class="bi bi-person-check"></i>
+                </div>
+                <div class="tarjeta-seleccion-info">
+                  <div class="titulo" id="usuario-sel-nombre"></div>
+                  <div class="subtitulo" id="usuario-sel-detalle"></div>
+                </div>
+                <button class="btn-cambiar" id="btn-cambiar-usuario">
+                  Cambiar
+                </button>
+              </div>
+
+              <!-- Banner de bloqueo -->
+              <div
+                class="banner-bloqueo"
+                id="banner-bloqueo-usuario"
+                style="display: none"
+              >
+                <div class="icono"><i class="bi bi-lock-fill"></i></div>
+                <div>
+                  <strong>Este usuario está bloqueado</strong>
+                  <p id="motivo-bloqueo-usuario"></p>
+                </div>
+              </div>
+
+              <div id="buscador-usuario-wrap">
+                <div class="buscador-paso">
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="buscar-usuario"
+                    placeholder="Ej. Juan Pérez o 21140123..."
+                  />
+                </div>
+
+                <div class="lista-resultados" id="lista-usuarios"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PASO 2: RECURSO ============ -->
+          <section class="paso-contenido" id="paso-2">
+            <div class="panel-paso">
+              <h4><i class="bi bi-search me-2"></i>Buscar libro o laptop</h4>
+              <p class="subtitulo-paso">
+                Solo se muestran recursos disponibles para préstamo.
+              </p>
+
+              <!-- Tarjeta de recurso ya seleccionado -->
+              <div
+                class="tarjeta-seleccion"
+                id="tarjeta-recurso-seleccionado"
+                style="display: none"
+              >
+                <div class="tarjeta-seleccion-icon" id="icono-recurso-sel">
+                  <i class="bi bi-book"></i>
+                </div>
+                <div class="tarjeta-seleccion-info">
+                  <div class="titulo" id="recurso-sel-nombre"></div>
+                  <div class="subtitulo" id="recurso-sel-detalle"></div>
+                </div>
+                <button class="btn-cambiar" id="btn-cambiar-recurso">
+                  Cambiar
+                </button>
+              </div>
+
+              <div id="buscador-recurso-wrap">
+                <div class="buscador-paso">
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="buscar-recurso"
+                    placeholder="Buscar por título, autor, marca o modelo..."
+                  />
+                  <select class="form-select" id="filtro-tipo-recurso">
+                    <option value="todos">Todos</option>
+                    <option value="Libro">Libros</option>
+                    <option value="Laptop">Laptops</option>
+                  </select>
+                </div>
+
+                <div class="grid-recursos" id="grid-recursos"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PASO 3: CONFIRMACIÓN ============ -->
+          <section class="paso-contenido" id="paso-3">
+            <div class="panel-paso">
+              <h4>
+                <i class="bi bi-clipboard-check me-2"></i>Confirmar préstamo
+              </h4>
+              <p class="subtitulo-paso">
+                Verifica los datos antes de registrar el préstamo.
+              </p>
+
+              <div class="resumen-final">
+                <div class="resumen-bloque">
+                  <div class="etiqueta">Usuario</div>
+                  <div class="valor" id="resumen-usuario-nombre">—</div>
+                  <div class="valor-sub" id="resumen-usuario-detalle">—</div>
+                </div>
+                <div class="resumen-bloque">
+                  <div class="etiqueta">Recursos</div>
+                  <div class="valor" id="resumen-recurso-nombre">—</div>
+                  <div class="valor-sub" id="resumen-recurso-detalle">—</div>
+                </div>
+              </div>
+
+              <div class="resumen-bloque">
+                <div class="etiqueta">Detalle de préstamos</div>
+                <div class="valor" id="resumen-recursos-total">—</div>
+                <div class="valor-sub" id="resumen-recursos-detalle">—</div>
+              </div>
+
+              <div class="resumen-bloque">
+                <div class="linea-fecha">
+                  <span class="etiqueta-fecha"
+                    ><i class="bi bi-calendar-event"></i> Fecha de inicio</span
+                  >
+                  <span class="valor-fecha" id="resumen-fecha-inicio">—</span>
+                </div>
+                <div class="linea-fecha">
+                  <span class="etiqueta-fecha"
+                    ><i class="bi bi-calendar-range"></i> Días de préstamo
+                    (según rol/recurso)</span
+                  >
+                  <span class="valor-fecha" id="resumen-dias">—</span>
+                </div>
+                <div class="linea-fecha">
+                  <span class="etiqueta-fecha"
+                    ><i class="bi bi-calendar-x"></i> Fecha de vencimiento</span
+                  >
+                  <span
+                    class="valor-fecha destacado"
+                    id="resumen-fecha-vencimiento"
+                    >—</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PANTALLA DE ÉXITO ============ -->
+          <section class="paso-contenido" id="paso-exito">
+            <div class="panel-paso">
+              <div class="exito-contenido">
+                <div class="exito-icono"><i class="bi bi-check-lg"></i></div>
+                <h3>¡Préstamo registrado con éxito!</h3>
+                <p id="exito-detalle-texto">
+                  El préstamo ha quedado activo en el sistema.
+                </p>
+                <div class="exito-folio">
+                  Folio: <span id="exito-folio">#000000</span>
+                </div>
+                <div class="exito-acciones">
+                  <button class="btn-exito secundario" id="btn-ver-prestamos">
+                    <i class="bi bi-list-check"></i> Ver Préstamos
+                  </button>
+                  <button class="btn-exito primario" id="btn-nuevo-prestamo">
+                    <i class="bi bi-plus-circle"></i> Registrar otro préstamo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- NAVEGACIÓN ENTRE PASOS -->
+          <div class="nav-pasos" id="nav-pasos">
+            <button
+              class="btn-paso atras"
+              id="btn-atras"
+              style="visibility: hidden"
+            >
+              <i class="bi bi-arrow-left"></i> Atrás
+            </button>
+            <button class="btn-paso siguiente" id="btn-siguiente" disabled>
+              Continuar <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/realizarprestamo.js"></script>
+  </body>
+</html>

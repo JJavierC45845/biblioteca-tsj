@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Recuperar contraseña | Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/login.css" />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-6 left-panel d-none d-lg-flex">
+          <div class="blob-coral"></div>
+
+          <div
+            class="m-auto text-center"
+            style="position: relative; z-index: 1"
+          >
+            <span class="institution-badge">
+              <i class="bi bi-shield-lock"></i>
+              Acceso web protegido
+            </span>
+
+            <div class="library-icon-wrap">
+              <div class="library-icon">
+                <i class="bi bi-key"></i>
+              </div>
+            </div>
+
+            <h1 class="welcome-title">Recuperación de acceso</h1>
+
+            <h3>Biblioteca TSJ</h3>
+
+            <p>
+              Solicita apoyo para recuperar una cuenta de Administrador o
+              Bibliotecario.
+            </p>
+
+            <div class="feature-pills">
+              <span><i class="bi bi-envelope"></i>&nbsp; Correo TSJ</span>
+              <span><i class="bi bi-person-vcard"></i>&nbsp; Control</span>
+              <span><i class="bi bi-clipboard-check"></i>&nbsp; Bitácora</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 d-flex align-items-center justify-content-center">
+          <div class="login-card">
+            <h2 class="fw-bold mb-2">Recuperar contraseña</h2>
+
+            <p class="text-muted mb-4">
+              Disponible solo para Administradores y Bibliotecarios
+            </p>
+
+            <form id="form-recuperar">
+              <div class="alert alert-danger d-none" id="recuperar-error"></div>
+              <div
+                class="alert alert-success d-none"
+                id="recuperar-exito"
+              ></div>
+
+              <div class="mb-3">
+                <label class="form-label">Correo institucional</label>
+
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+
+                  <input
+                    id="correo"
+                    type="email"
+                    class="form-control"
+                    placeholder="correo@tsj.edu.mx"
+                    autocomplete="username"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Número de control o empleado</label>
+
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-person-vcard"></i>
+                  </span>
+
+                  <input
+                    id="numero-control"
+                    type="text"
+                    class="form-control"
+                    placeholder="Ej. BIB-DEMO-001"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-login w-100"
+                id="btn-recuperar"
+              >
+                Solicitar recuperación
+              </button>
+            </form>
+
+            <div class="text-center mt-4">
+              <a class="login-secondary-link" href="login.html">
+                <i class="bi bi-arrow-left"></i>
+                Volver al inicio de sesión
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/recuperar-contrasena.js"></script>
+  </body>
+</html>

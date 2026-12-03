@@ -1,0 +1,430 @@
+/* ==========================================
+   TARJETAS DE RESUMEN
+========================================== */
+.resumen-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.resumen-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent, var(--primary));
+}
+
+.resumen-card.accent-purple {
+  --accent: var(--primary);
+}
+.resumen-card.accent-blue {
+  --accent: var(--blue);
+}
+.resumen-card.accent-green {
+  --accent: var(--green);
+}
+
+.resumen-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.resumen-card .card-body {
+  padding: 22px;
+}
+
+.resumen-card i {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem !important;
+  margin-bottom: 12px;
+  color: white !important;
+  background: var(--accent, var(--primary));
+}
+
+.resumen-card h3 {
+  color: var(--ink);
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  margin-bottom: 2px;
+  font-size: 1.4rem;
+}
+
+.resumen-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* ==========================================
+   PANEL GENÉRICO DE CONFIGURACIÓN
+========================================== */
+.panel-config {
+  background: var(--surface);
+  padding: 26px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  height: 100%;
+}
+
+.panel-config-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-config-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.panel-config-icon.purple {
+  background: linear-gradient(140deg, var(--primary), var(--primary-dark));
+}
+.panel-config-icon.blue {
+  background: linear-gradient(140deg, #4fb0ff, var(--blue));
+}
+.panel-config-icon.green {
+  background: linear-gradient(140deg, #3ee0a4, var(--green));
+}
+.panel-config-icon.coral {
+  background: linear-gradient(140deg, #ff7c8f, var(--coral));
+}
+
+.panel-config-header h5 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.panel-config-header p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ==========================================
+   FORMULARIOS
+========================================== */
+.form-label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  height: 46px;
+  transition: 0.25s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.12);
+}
+
+.input-group-text {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-right: none;
+  color: var(--muted);
+  font-weight: 600;
+  border-radius: 12px 0 0 12px;
+}
+
+.input-group .form-control {
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+}
+
+.form-text {
+  font-size: 0.76rem;
+}
+
+/* Logo upload */
+.logo-upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  border: 1.5px dashed var(--border);
+  overflow: hidden;
+}
+
+.logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+/* ==========================================
+   TABLA: DÍAS POR TIPO DE USUARIO
+========================================== */
+.tabla-politicas {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-politicas thead th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 700;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabla-politicas tbody td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tabla-politicas tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rol-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.rol-tag .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.tabla-politicas input[type="number"] {
+  width: 90px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  height: 38px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.tabla-politicas input[type="number"]:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(109, 79, 201, 0.12);
+  outline: none;
+}
+
+.tabla-consumibles-wrap {
+  overflow-x: auto;
+}
+
+.tabla-consumibles td:first-child {
+  min-width: 170px;
+}
+
+.tabla-consumibles td strong,
+.tabla-consumibles td span {
+  display: block;
+}
+
+.tabla-consumibles td strong {
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.tabla-consumibles td span {
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-top: 2px;
+}
+
+.tabla-consumibles input[type="number"] {
+  width: 78px;
+}
+
+/* ==========================================
+   RESPALDO DE DATOS
+========================================== */
+.respaldo-estado {
+  background: var(--green-pale);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.respaldo-estado-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.respaldo-estado-texto strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #049864;
+}
+
+.respaldo-estado-texto span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.btn-respaldar {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  width: 100%;
+  box-shadow: 0 10px 22px rgba(54, 37, 92, 0.28);
+  transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-respaldar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(54, 37, 92, 0.35);
+}
+
+.historial-respaldos {
+  margin-top: 18px;
+}
+
+.historial-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.historial-item:last-child {
+  border-bottom: none;
+}
+
+.historial-item .fecha {
+  color: var(--ink);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.historial-item .fecha small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.historial-item .peso {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ==========================================
+   GUARDAR CAMBIOS
+========================================== */
+.barra-guardar {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.barra-guardar p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.btn-guardar-config {
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(255, 76, 103, 0.32);
+  transition: 0.25s ease;
+}
+
+.btn-guardar-config:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(255, 76, 103, 0.4);
+}
+
+@media (max-width: 992px) {
+  .barra-guardar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    text-align: center;
+  }
+}

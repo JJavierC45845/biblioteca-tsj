@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Usuarios - Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/usuarios.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link active">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Gestión de Usuarios</h2>
+              <p class="text-muted mb-0">
+                Perfiles, roles y permisos de acceso al sistema.
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- RESUMEN -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-purple">
+                <div class="card-body">
+                  <i class="bi bi-people"></i>
+                  <h3 id="resumen-total">0</h3>
+                  <p>Usuarios registrados</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-blue">
+                <div class="card-body">
+                  <i class="bi bi-shield-lock"></i>
+                  <h3 id="resumen-staff">0</h3>
+                  <p>Administradores / Bibliotecarios</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-green">
+                <div class="card-body">
+                  <i class="bi bi-mortarboard"></i>
+                  <h3 id="resumen-alumnos-docentes">0</h3>
+                  <p>Alumnos y docentes</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card resumen-card accent-coral">
+                <div class="card-body">
+                  <i class="bi bi-person-lock"></i>
+                  <h3 id="resumen-bloqueados">0</h3>
+                  <p>Usuarios bloqueados</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOLBAR -->
+          <div class="usuarios-toolbar">
+            <input
+              type="search"
+              class="form-control"
+              id="buscar-usuario-input"
+              placeholder="Buscar por nombre, matrícula o correo..."
+            />
+            <select class="form-select" id="filtro-carrera">
+              <option value="todas">Todas las carreras</option>
+            </select>
+            <div class="filtros ms-auto">
+              <button class="btn-filtro activo" data-filtro="todos">
+                Todos
+              </button>
+              <button class="btn-filtro" data-filtro="administrador">
+                Administradores
+              </button>
+              <button class="btn-filtro" data-filtro="bibliotecario">
+                Bibliotecarios
+              </button>
+              <button class="btn-filtro" data-filtro="alumno">Alumnos</button>
+              <button class="btn-filtro" data-filtro="docente">Docentes</button>
+              <button class="btn-filtro" data-filtro="bloqueados">
+                Bloqueados
+              </button>
+            </div>
+            <button
+              id="abrir-modal-usuario"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-usuario"
+            >
+              <i class="bi bi-person-plus"></i> Nuevo Usuario
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <!-- TABLA DE USUARIOS -->
+            <div class="col-lg-8">
+              <div class="panel-tabla">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h5>
+                    <i class="bi bi-person-badge me-2"></i>Perfiles registrados
+                  </h5>
+                  <span
+                    class="badge"
+                    style="
+                      background: var(--primary-pale);
+                      color: var(--primary-dark);
+                      font-weight: 600;
+                      padding: 7px 14px;
+                      border-radius: 20px;
+                    "
+                  >
+                    Total: <span id="total-registros">312</span>
+                  </span>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Usuario</th>
+                        <th>Matrícula / No. control</th>
+                        <th>Carrera / Departamento</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-usuarios"></tbody>
+                  </table>
+                </div>
+
+                <div class="panel-botones-paginador">
+                  <button class="btn btn-primary anterior">Anterior</button>
+                  <span
+                    id="pagina-info-usuarios"
+                    class="mx-2 align-self-center"
+                  ></span>
+                  <button class="btn btn-primary siguiente">Siguiente</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOG DE ACTIVIDAD -->
+            <div class="col-lg-4">
+              <div class="panel-tabla h-100">
+                <h5 class="mb-3">
+                  <i class="bi bi-clock-history me-2"></i>Log de Actividad
+                </h5>
+
+                <div id="log-actividad-lista"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo / Editar Usuario -->
+    <div class="modal fade" id="modal-usuario" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal-usuario-titulo">
+              <i class="bi bi-person-plus"></i> Nuevo Usuario
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="form-usuario">
+              <input type="hidden" id="usuario-id" value="" />
+
+              <div class="row g-3">
+                <div class="col-md-5">
+                  <label class="form-label">Nombre(s)</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="usuario-nombre"
+                    placeholder="Ej. Juan"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">Apellido paterno</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="usuario-apellido-paterno"
+                    placeholder="Ej. Pérez"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">Apellido materno</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="usuario-apellido-materno"
+                    placeholder="Ej. López"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-7">
+                  <label class="form-label">Matrícula / No. de control</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="usuario-numero-control"
+                    placeholder="Ej. 21140123"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-11">
+                  <label class="form-label">Correo institucional</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="usuario-correo"
+                    placeholder="correo@tsj.edu.mx"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-12">
+                  <label class="form-label mb-2">Rol de acceso (RBAC)</label>
+                  <div class="rol-selector">
+                    <label class="rol-opcion">
+                      <input type="radio" name="rol" value="Administrador" />
+                      <i class="bi bi-shield-lock-fill"></i>
+                      <span>Administrador</span>
+                    </label>
+                    <label class="rol-opcion">
+                      <input
+                        type="radio"
+                        name="rol"
+                        value="Bibliotecario"
+                        checked
+                      />
+                      <i class="bi bi-person-workspace"></i>
+                      <span>Bibliotecario</span>
+                    </label>
+                    <label class="rol-opcion">
+                      <input type="radio" name="rol" value="Alumno" />
+                      <i class="bi bi-mortarboard-fill"></i>
+                      <span>Alumno</span>
+                    </label>
+                    <label class="rol-opcion">
+                      <input type="radio" name="rol" value="Docente" />
+                      <i class="bi bi-person-video3"></i>
+                      <span>Docente</span>
+                    </label>
+                  </div>
+                  <div class="form-text mt-2">
+                    Administrador: acceso total al sistema. Bibliotecario:
+                    préstamos y registros.
+                  </div>
+                </div>
+
+                <!-- Carrera: obligatoria solo para Alumno -->
+                <div
+                  class="col-md-12"
+                  id="campo-carrera-alumno"
+                  style="display: none"
+                >
+                  <label class="form-label">Carrera</label>
+                  <div class="autocomplete-wrap">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="usuario-carrera-buscar"
+                      placeholder="Busca por nombre de carrera..."
+                      autocomplete="off"
+                    />
+                    <input type="hidden" id="usuario-carrera-select" />
+                    <div
+                      id="usuario-carrera-resultados"
+                      class="autocomplete-resultados"
+                    ></div>
+                  </div>
+                  <div class="form-text">Obligatoria para alumnos.</div>
+                </div>
+
+                <!-- Departamento: texto libre para Admin/Bibliotecario/Docente -->
+                <div class="col-md-12" id="campo-carrera-texto">
+                  <label class="form-label">Departamento</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="usuario-carrera-texto"
+                    placeholder="Ej. Biblioteca, Dirección..."
+                  />
+                  <div class="form-text" id="ayuda-carrera-texto">
+                    Opcional.
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-guardar-usuario"
+            >
+              Guardar usuario
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Permisos por rol -->
+    <div
+      class="modal fade"
+      id="modal-permisos"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal-permisos-titulo">
+              <i class="bi bi-shield-check"></i> Permisos por Rol
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted mb-3" style="font-size: 0.86rem">
+              Control de Roles (RBAC): define qué puede hacer cada tipo de
+              cuenta dentro del sistema.
+            </p>
+
+            <div class="mb-3" id="permisos-admin-block">
+              <span class="badge-rol admin mb-2 d-inline-flex"
+                >Administrador</span
+              >
+              <ul
+                style="
+                  font-size: 0.86rem;
+                  color: var(--ink);
+                  padding-left: 18px;
+                  margin: 6px 0 0;
+                "
+              >
+                <li>Acceso total al sistema y configuración</li>
+                <li>Gestión de usuarios y roles</li>
+                <li>Reportes financieros y de auditoría</li>
+              </ul>
+            </div>
+
+            <div id="permisos-bibliotecario-block">
+              <span class="badge-rol bibliotecario mb-2 d-inline-flex"
+                >Bibliotecario</span
+              >
+              <ul
+                style="
+                  font-size: 0.86rem;
+                  color: var(--ink);
+                  padding-left: 18px;
+                  margin: 6px 0 0;
+                "
+              >
+                <li>Registro de préstamos y devoluciones</li>
+                <li>Registro de impresiones y cobros en caja</li>
+                <li>Sin acceso a configuración del sistema</li>
+              </ul>
+            </div>
+
+            <div id="permisos-alumno-docente-block" style="display: none">
+              <div
+                style="
+                  background: var(--bg);
+                  border-radius: 12px;
+                  padding: 14px 16px;
+                  font-size: 0.86rem;
+                  color: var(--ink);
+                "
+              >
+                <i class="bi bi-info-circle me-1"></i>
+                Los alumnos y docentes no cuentan con accesos administrativos al
+                sistema. Su cuenta se usa únicamente para préstamos, reservas y
+                consulta de su propio historial.
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Archivos JS -->
+    <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/usuarios.js"></script>
+  </body>
+</html>

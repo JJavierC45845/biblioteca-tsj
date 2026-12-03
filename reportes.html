@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Reportes - Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/reportes.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link active">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Reportes y Analítica</h2>
+              <p class="text-muted mb-0">
+                Disponibilidad, uso del acervo e ingresos de la biblioteca.
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- TOOLBAR DE GENERACIÓN -->
+          <div class="reportes-toolbar">
+            <select
+              class="form-select"
+              id="filtro-periodo"
+              style="max-width: 220px"
+            >
+              <option value="dia">Hoy</option>
+              <option value="semana">Esta semana</option>
+              <option value="mes" selected>Este mes</option>
+              <option value="semestre">Este semestre</option>
+              <option value="anio">Este año</option>
+            </select>
+            <div class="ms-auto d-flex gap-2">
+              <button class="btn-exportar pdf" id="btn-exportar-pdf">
+                <i class="bi bi-file-earmark-pdf"></i> Exportar PDF
+              </button>
+              <button class="btn-exportar excel" id="btn-exportar-excel">
+                <i class="bi bi-file-earmark-excel"></i> Exportar Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- RESUMEN -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="card resumen-card accent-purple">
+                <div class="card-body">
+                  <i class="bi bi-book"></i>
+                  <h3 id="resumen-libros-pct">0%</h3>
+                  <p>Libros prestados del acervo</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card resumen-card accent-blue">
+                <div class="card-body">
+                  <i class="bi bi-laptop"></i>
+                  <h3 id="resumen-laptops-disp">0 / 0</h3>
+                  <p>Laptops disponibles</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card resumen-card accent-coral">
+                <div class="card-body">
+                  <i class="bi bi-box2"></i>
+                  <h3 id="resumen-bajas">0</h3>
+                  <p>Materiales dados de baja</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <!-- MATERIALES MÁS SOLICITADOS -->
+            <div class="col-lg-6">
+              <div class="panel-reporte">
+                <h5>
+                  <i class="bi bi-trophy text-primary"></i> Materiales Más
+                  Solicitados
+                </h5>
+                <div id="lista-materiales"></div>
+              </div>
+            </div>
+
+            <!-- ALUMNOS CON MÁS PRÉSTAMOS -->
+            <div class="col-lg-6">
+              <div class="panel-reporte">
+                <h5>
+                  <i class="bi bi-mortarboard text-primary"></i> Alumnos con Más
+                  Préstamos
+                </h5>
+                <div id="lista-alumnos"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INVENTARIO DE BAJAS -->
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="panel-reporte">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h5 class="mb-0">
+                    <i class="bi bi-box2 text-primary"></i> Inventario de Bajas
+                  </h5>
+                  <div class="d-flex align-items-center gap-2">
+                    <span
+                      class="badge"
+                      style="
+                        background: var(--primary-pale);
+                        color: var(--primary-dark);
+                        font-weight: 600;
+                        padding: 7px 14px;
+                        border-radius: 20px;
+                      "
+                    >
+                      Total: <span id="total-bajas">0</span>
+                    </span>
+                    <button
+                      class="btn-exportar pdf"
+                      id="abrir-modal-baja"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modal-baja"
+                    >
+                      <i class="bi bi-plus-circle"></i> Dar de baja
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Material</th>
+                        <th>Tipo</th>
+                        <th>Motivo</th>
+                        <th>Fecha de baja</th>
+                        <th>Valor de reposición</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-bajas"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Dar de baja -->
+    <div class="modal fade" id="modal-baja" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-box2"></i> Dar de Baja un Recurso
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="form-baja">
+              <input type="hidden" id="baja-id-recurso" value="" />
+
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <label class="form-label">Recurso</label>
+                  <div class="autocomplete-wrap">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="baja-buscar-recurso"
+                      placeholder="Buscar libro o laptop por título, autor, marca..."
+                      autocomplete="off"
+                    />
+                    <div
+                      class="autocomplete-resultados"
+                      id="baja-recurso-resultados"
+                    ></div>
+                  </div>
+                  <div class="seleccion-chip" id="baja-recurso-chip">
+                    <span class="icono" id="baja-recurso-chip-icono"
+                      ><i class="bi bi-book"></i
+                    ></span>
+                    <div class="texto">
+                      <strong id="baja-recurso-chip-nombre"></strong>
+                      <span id="baja-recurso-chip-detalle"></span>
+                    </div>
+                    <button
+                      type="button"
+                      class="quitar"
+                      id="baja-recurso-quitar"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Motivo</label>
+                  <select class="form-select" id="baja-motivo" required>
+                    <option value="Dañado">Dañado</option>
+                    <option value="Perdido">Perdido</option>
+                    <option value="Obsoleto">Obsoleto</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Valor de reposición</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="baja-valor"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+
+                <div class="col-md-12">
+                  <label class="form-label">Notas (opcional)</label>
+                  <textarea
+                    class="form-control"
+                    id="baja-notas"
+                    rows="2"
+                    placeholder="Detalle adicional"
+                  ></textarea>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-guardar-baja">
+              Dar de baja
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Archivos JS -->
+    <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/reportes.js"></script>
+  </body>
+</html>

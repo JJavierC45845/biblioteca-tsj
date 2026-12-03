@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Dashboard Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link active">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">¡Bienvenido, Administrador!</h2>
+
+              <p class="text-muted mb-0">
+                Panel central del sistema de biblioteca
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <input
+                type="text"
+                class="form-control search-box"
+                placeholder="Buscar en catálogo..."
+              />
+
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- TARJETAS -->
+
+          <div class="row g-4 mb-4">
+            <div class="col-md-6 col-xl-3">
+              <div class="card card-dashboard accent-purple p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-circle purple">
+                    <i class="bi bi-book"></i>
+                  </div>
+
+                  <div>
+                    <small>Total de Libros</small>
+                    <h2 class="fw-bold" id="card-total-libros">0</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card card-dashboard accent-blue p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-circle blue">
+                    <i class="bi bi-people"></i>
+                  </div>
+
+                  <div>
+                    <small>Usuarios Activos</small>
+                    <h2 class="fw-bold" id="card-usuarios-activos">0</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card card-dashboard accent-green p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-circle green">
+                    <i class="bi bi-journal-check"></i>
+                  </div>
+
+                  <div>
+                    <small>Préstamos Activos</small>
+                    <h2 class="fw-bold" id="card-prestamos-activos">0</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+              <div class="card card-dashboard accent-coral p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-circle coral">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+
+                  <div>
+                    <small>Reservas Activas</small>
+                    <h2 class="fw-bold" id="card-reservas-activas">0</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPIs SECUNDARIOS: finanzas y riesgo -->
+          <div class="section-title">Finanzas y alertas de riesgo</div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="stat-mini accent-coral">
+                <div class="stat-mini-icon">
+                  <i class="bi bi-exclamation-circle"></i>
+                </div>
+                <div>
+                  <div class="stat-mini-value" id="kpi-multas-pendientes">
+                    $0
+                  </div>
+                  <div class="stat-mini-label">Multas pendientes</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="stat-mini accent-gold">
+                <div class="stat-mini-icon">
+                  <i class="bi bi-person-lock"></i>
+                </div>
+                <div>
+                  <div class="stat-mini-value" id="kpi-usuarios-bloqueados">
+                    0
+                  </div>
+                  <div class="stat-mini-label">Usuarios bloqueados</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div
+                class="stat-mini accent-blue"
+                id="card-stock-critico"
+                style="cursor: pointer"
+                data-bs-toggle="modal"
+                data-bs-target="#modal-stock-critico"
+              >
+                <div class="stat-mini-icon"><i class="bi bi-box-seam"></i></div>
+                <div>
+                  <div class="stat-mini-value" id="kpi-stock-critico">0</div>
+                  <div class="stat-mini-label">Alertas de stock crítico</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--PRESTAMOS -->
+          <div class="row g-4 mb-4">
+            <!-- Libros Prestados Recientes -->
+            <div class="col-lg-6">
+              <div class="panel">
+                <div class="d-flex justify-content-between mb-3">
+                  <h4>Libros Prestados Recientes</h4>
+
+                  <a href="#">Ver todos</a>
+                </div>
+
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Título</th>
+                      <th>Fecha</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-libros-recientes"></tbody>
+                </table>
+              </div>
+            </div>
+            <!-- Laptops prestadas recientemente -->
+            <div class="col-lg-6">
+              <div class="panel">
+                <div class="d-flex justify-content-between mb-3">
+                  <h4>Laptops Prestadas Recientes</h4>
+
+                  <a href="#">Ver todos</a>
+                </div>
+
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Equipo</th>
+                      <th>Fecha</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-laptops-recientes"></tbody>
+                </table>
+              </div>
+            </div>
+            <!-- Semáforo de Inventario -->
+            <div class="col-lg-4" style="margin-top: 20px">
+              <div class="panel h-100">
+                <h4 class="mb-3">
+                  <i class="bi bi-stoplight text-primary"></i> Semáforo de
+                  Inventario
+                </h4>
+
+                <div id="semaforo-contenedor"></div>
+              </div>
+            </div>
+            <!-- Bitácora de actividad reciente -->
+            <div class="col-7">
+              <div class="panel">
+                <div class="d-flex justify-content-between mb-2">
+                  <h4>
+                    <i class="bi bi-clock-history text-primary"></i> Bitácora de
+                    Actividad Reciente
+                  </h4>
+                  <a href="#">Ver historial completo</a>
+                </div>
+
+                <div class="bitacora" id="bitacora-contenedor"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+
+    <!-- Modal: Detalle de Stock Crítico -->
+    <div
+      class="modal fade"
+      id="modal-stock-critico"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-box-seam"></i> Alertas de Stock Crítico
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted mb-3" style="font-size: 0.86rem">
+              Títulos y modelos cuya disponibilidad cayó al umbral configurado
+              en Configuración (<span id="stock-critico-umbral">10</span>%) o
+              por debajo.
+            </p>
+            <div id="stock-critico-lista"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Archivos JS -->
+    <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

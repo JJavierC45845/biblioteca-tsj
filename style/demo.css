@@ -1,0 +1,120 @@
+/*
+  Ajustes exclusivos de la demo de Biblioteca TSJ.
+  El resto de estilos proviene de la aplicacion original.
+*/
+
+/* Aviso de demo dentro del contenido */
+.demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f1ecfb 0%, #e7f3ff 100%);
+  border: 1px solid rgba(54, 37, 92, 0.16);
+  color: #36255c;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.demo-banner i {
+  font-size: 1.1rem;
+  color: #6d4fc9;
+}
+
+.demo-banner strong {
+  color: #36255c;
+}
+
+.demo-banner .demo-reset {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 1px solid rgba(54, 37, 92, 0.3);
+  background: #fff;
+  color: #36255c;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.demo-banner .demo-reset:hover {
+  background: #36255c;
+  color: #fff;
+}
+
+/* Credenciales de la demo en el login */
+.demo-credenciales {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(241, 236, 251, 0.9);
+  border: 1px dashed rgba(54, 37, 92, 0.35);
+  font-size: 0.82rem;
+  color: #36255c;
+  text-align: left;
+}
+
+.demo-credenciales strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.demo-credenciales code {
+  background: #fff;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  color: #3710a1;
+}
+
+/* Insignia de demo en el sidebar */
+.demo-sidebar-badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Etiqueta DEMO junto al logo del sidebar */
+.sidebar .logo {
+  position: relative;
+}
+
+.sidebar .logo::after {
+  content: "DEMO";
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+/* Boton de reinicio dentro del sidebar */
+.demo-reset-sidebar {
+  color: #ffd7de !important;
+}
+
+.demo-reset-sidebar:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media print {
+  .demo-banner,
+  .demo-credenciales,
+  .demo-sidebar-badge {
+    display: none !important;
+  }
+}

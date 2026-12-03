@@ -1,0 +1,391 @@
+/* BOTONES SUPERIORES */
+#abrir-modal-libro,
+#abrir-modal-laptop {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 22px rgba(54, 37, 92, 0.25);
+  transition: 0.25s ease;
+}
+
+#abrir-modal-libro {
+  margin-right: 10px;
+}
+
+#abrir-modal-libro:hover,
+#abrir-modal-laptop:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(54, 37, 92, 0.32);
+}
+
+/* TOOLBAR */
+.catalogo-toolbar {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.catalogo-toolbar .form-control,
+.catalogo-toolbar .form-select {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  height: 46px;
+}
+
+.catalogo-toolbar .form-control:focus,
+.catalogo-toolbar .form-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.12);
+}
+
+/* TARJETA */
+.catalog-card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.catalog-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+}
+
+.catalog-card:has(.laptop)::before {
+  background: linear-gradient(90deg, var(--blue), #4fb0ff);
+}
+
+.catalog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.catalog-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.book {
+  background: linear-gradient(140deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 10px 20px rgba(54, 37, 92, 0.35);
+}
+
+.laptop {
+  background: linear-gradient(140deg, #4fb0ff, var(--blue));
+  box-shadow: 0 10px 20px rgba(10, 142, 251, 0.35);
+}
+
+.catalog-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-content h5 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-content p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ESTADOS */
+.estado {
+  padding: 5px 13px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.estado::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.disponible {
+  background: var(--green-pale);
+  color: #049864;
+}
+
+.prestado {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral-dark);
+}
+
+/* ACCIONES */
+.catalog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-action {
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit {
+  background: var(--blue-pale);
+  color: var(--blue);
+}
+
+.edit:hover {
+  background: var(--blue);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.delete {
+  background: rgba(255, 76, 103, 0.12);
+  color: var(--coral);
+}
+
+.delete:hover {
+  background: var(--coral);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ==========================
+   MODALES
+========================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 12, 36, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content {
+  background: var(--surface);
+  width: 90%;
+  max-width: 750px;
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: 40px auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(20, 12, 36, 0.35);
+  animation: slideDown 0.25s ease;
+}
+
+/* HEADER */
+.modal-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 20px 25px;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BODY */
+.modal-body {
+  padding: 22px 25px;
+}
+
+.modal-body .mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+/* INPUTS */
+.modal-body .form-control,
+.modal-body .form-select {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  height: 48px;
+  transition: 0.25s ease;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(109, 79, 201, 0.14);
+}
+
+/* LABELS */
+.modal-body .form-label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+/* BOTONES */
+.modal-footer {
+  padding: 18px 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-modal {
+  border: none;
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.btn-cancelar {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.btn-cancelar:hover {
+  background: var(--border);
+}
+
+.btn-guardar {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 10px 22px rgba(54, 37, 92, 0.3);
+}
+
+.btn-guardar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(54, 37, 92, 0.38);
+}
+
+/* BOTON CERRAR */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  opacity: 0.85;
+}
+
+.close:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+/* PAGINADOR */
+.panel-botones-paginador {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn.btn-primary.anterior,
+.btn.btn-primary.siguiente {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn.btn-primary.anterior:hover,
+.btn.btn-primary.siguiente:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn.btn-primary.anterior:disabled,
+.btn.btn-primary.siguiente:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#pagina-info {
+  font-weight: 600;
+  color: var(--muted, #6c757d);
+  font-size: 0.9rem;
+}
+
+/* SCROLL */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

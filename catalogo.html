@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="js/tema.js"></script>
+    <script src="js/demo-api.js"></script>
+    <title>Catálogo Biblioteca TSJ</title>
+    <link rel="icon" type="image/png" href="img/sidebar-icon-32.png" />
+    <link rel="apple-touch-icon" href="img/sidebar-icon-128.png" />
+    <!-- Estilos locales-->
+    <link rel="stylesheet" href="style/principal.css" />
+    <link rel="stylesheet" href="style/catalogo.css" />
+    <!-- Estilos de bootstrap-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+      <link rel="stylesheet" href="style/demo.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 sidebar p-4">
+          <div class="logo mb-5">📚 Biblioteca <span>TSJ</span></div>
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="bi bi-grid"></i>
+              Dashboard
+            </a>
+
+            <a href="realizarprestamo.html" class="nav-link">
+              <i class="bi bi-plus-circle"></i>
+              Realizar Préstamo
+            </a>
+
+            <a href="catalogo.html" class="nav-link active">
+              <i class="bi bi-book"></i>
+              Catálogo
+            </a>
+
+            <a href="prestamos.html" class="nav-link">
+              <i class="bi bi-arrow-left-right"></i>
+              Préstamos
+            </a>
+
+            <a href="multas.html" class="nav-link">
+              <i class="bi bi-exclamation-diamond"></i>
+              Multas y Sanciones
+            </a>
+
+            <a href="caja.html" class="nav-link">
+              <i class="bi bi-wallet2"></i>
+              Caja
+            </a>
+
+            <a href="impresiones.html" class="nav-link">
+              <i class="bi bi-printer"></i>
+              Impresiones
+            </a>
+
+            <a href="usuarios.html" class="nav-link">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </a>
+
+            <a href="carreras.html" class="nav-link">
+              <i class="bi bi-mortarboard"></i>
+              Carreras
+            </a>
+
+            <a href="reservas.html" class="nav-link">
+              <i class="bi bi-calendar-check"></i>
+              Reservas
+            </a>
+
+            <a href="reportes.html" class="nav-link">
+              <i class="bi bi-file-earmark-bar-graph"></i>
+              Reportes
+            </a>
+
+            <a href="configuracion.html" class="nav-link">
+              <i class="bi bi-gear"></i>
+              Configuración
+            </a>
+          </nav>
+        </aside>
+        <!-- CONTENIDO -->
+        <main class="col-lg-10 p-4">
+          <!-- HEADER -->
+          <header
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+          >
+            <div>
+              <h2 class="fw-bold">Apartado de catálogo</h2>
+
+              <p class="text-muted mb-0">
+                Panel para visualizar los libros / laptops disponibles
+              </p>
+            </div>
+
+            <div class="d-flex gap-3">
+              <input
+                type="text"
+                class="form-control search-box"
+                id="buscar-catalogo-header"
+                placeholder="Buscar en catálogo..."
+              />
+
+              <button class="btn btn-light" id="boton-notificaciones">
+                <i class="bi bi-bell"></i>
+              </button>
+            </div>
+          </header>
+          <div>
+            <!-- Botones para agregar libros y laptops -->
+            <button type="button" id="abrir-modal-libro">
+              <i class="bi bi-plus-circle"></i> Agregar libro
+            </button>
+            <button type="button" id="abrir-modal-laptop">
+              <i class="bi bi-plus-circle"></i> Agregar laptop
+            </button>
+            <!-- FILTROS -->
+
+            <div class="catalogo-toolbar mt-4 mb-4">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="buscar-catalogo-input"
+                    placeholder="Buscar por título..."
+                  />
+                </div>
+
+                <div class="col-md-3">
+                  <select class="form-select" id="filtro-tipo-catalogo">
+                    <option value="todos">Todos</option>
+                    <option value="Libros">Libros</option>
+                    <option value="Laptops">Laptops</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3">
+                  <select class="form-select" id="filtro-estado-catalogo">
+                    <option value="todos">Todos los estados</option>
+                    <option value="Disponible">Disponibles</option>
+                    <option value="Prestado">Prestados</option>
+                    <option value="Baja">Dados de baja</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- CATÁLOGO -->
+            <div class="row g-4" id="catalogo-container">
+              <!-- Paginador 12 elementos-->
+            </div>
+            <div class="panel-botones-paginador">
+              <button class="btn btn-primary anterior">Anterior</button>
+              <span id="pagina-info" class="mx-2 align-self-center"></span>
+              <button class="btn btn-primary siguiente">Siguiente</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- Apartado de modales -->
+    <!-- Modal para agregar libro -->
+    <div class="modal" id="modal-libro">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>
+            <i class="bi bi-book"></i>
+            Agregar Libro
+          </h2>
+
+          <span class="close" id="cerrar-modal-libro"> &times; </span>
+        </div>
+        <form id="form-libro">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Título</label>
+                <input type="text" class="form-control" id="titulo" required />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Autor</label>
+                <input type="text" class="form-control" id="autor" required />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">ISBN</label>
+                <input type="text" class="form-control" id="isbn" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Editorial</label>
+                <input type="text" class="form-control" id="editorial" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Categoría / Tema</label>
+                <input type="text" class="form-control" id="categoria" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Carrera relacionada</label>
+                <select class="form-select" id="carrera">
+                  <option selected>Seleccionar carrera</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Cantidad de ejemplares </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="ejemplares"
+                  min="1"
+                  value="1"
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Ubicación en biblioteca </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="ubicacion"
+                  placeholder="Estante A-12"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal btn-cancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-modal btn-guardar">
+              Guardar Libro
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal para agregar laptop -->
+    <div class="modal" id="modal-laptop">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>
+            <i class="bi bi-laptop"></i>
+            Agregar Laptop
+          </h2>
+          <span class="close" id="cerrar-modal-laptop"> &times; </span>
+        </div>
+        <form id="form-laptop">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Marca </label>
+                <input type="text" class="form-control" id="marca" required />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Modelo </label>
+                <input type="text" class="form-control" id="modelo" required />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Número de serie </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="numero-serie"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Procesador </label>
+                <input type="text" class="form-control" id="procesador" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Almacenamiento </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="almacenamiento"
+                  placeholder="512 GB SSD"
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Estado de batería </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="estado-bateria"
+                  placeholder="95%"
+                />
+              </div>
+              <div class="col-md-12 mb-3">
+                <label class="form-label"> Observaciones </label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  id="observaciones"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal btn-cancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-modal btn-guardar">
+              Guardar Laptop
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal para editar Libro-->
+    <div class="modal" id="modal-editar-libro">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>
+            <i class="bi bi-pencil"></i>
+            Editar Libro
+          </h2>
+          <span class="close" id="cerrar-modal-editar-libro"> &times; </span>
+        </div>
+        <form id="form-editar-libro">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Título</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="titulo-editar"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Autor</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="autor-editar"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">ISBN</label>
+                <input type="text" class="form-control" id="isbn-editar" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Editorial</label>
+                <input type="text" class="form-control" id="editorial-editar" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Categoría / Tema</label>
+                <input type="text" class="form-control" id="categoria-editar" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Carrera relacionada</label>
+                <select class="form-select" id="carrera-editar">
+                  <option selected>Seleccionar carrera</option>
+                </select>
+              </div>
+              <div class="col-md-12 mb-3">
+                <label class="form-label"> Ubicación en biblioteca </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="ubicacion-editar"
+                  placeholder="Estante A-12"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal btn-cancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-modal btn-guardar">
+              Guardar Cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal para editar Laptop -->
+    <div class="modal" id="modal-editar-laptop">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>
+            <i class="bi bi-pencil"></i>
+            Editar Laptop
+          </h2>
+          <span class="close" id="cerrar-modal-editar-laptop"> &times; </span>
+        </div>
+        <form id="form-editar-laptop">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Marca </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="marca-editar"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Modelo </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="modelo-editar"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Número de serie </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="numero-serie-editar"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Procesador </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="procesador-editar"
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Almacenamiento </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="almacenamiento-editar"
+                  placeholder="512 GB SSD"
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"> Estado de batería </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="estado-bateria-editar"
+                  placeholder="95%"
+                />
+              </div>
+              <div class="col-md-12 mb-3">
+                <label class="form-label"> Observaciones </label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  id="observaciones-editar"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal btn-cancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-modal btn-guardar">
+              Guardar Cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Panel de notificaciones -->
+    <div class="panel" id="panel-lateral-notificaciones">
+      <h4 class="mb-4">Notificaciones</h4>
+      <div class="notification-item">
+        <strong>¡Nuevo libro disponible!</strong>
+        <p>
+          El libro "Introducción a la Programación" está disponible para
+          préstamo.
+        </p>
+      </div>
+      <div class="notification-item">
+        <strong>Recordatorio de devolución</strong>
+        <p>Recuerda devolver el libro "Base de Datos" antes del 30 de junio.</p>
+      </div>
+    </div>
+    <!-- Scripts-->
+    <script src="js/auth.js"></script>
+    <script src="js/panel-lateral.js"></script>
+    <script src="js/catalogo.js"></script>
+  </body>
+</html>
